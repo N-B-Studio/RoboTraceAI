@@ -1,4 +1,4 @@
-
+import AIEngineer from "./AIEngineer";
 import SignalChart from "./SignalChart";
 import { useTelemetry } from "./useTelemetry";
 import "./App.css";
@@ -47,6 +47,7 @@ export default function App() {
           {connected ? "Backend connected" : "Disconnected"}
         </span>
       </header>
+      <AIEngineer deviceId={device?.deviceId} />
 
       <section className="panel">
         <div className="device-header">
