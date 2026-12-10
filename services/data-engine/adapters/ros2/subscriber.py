@@ -1,3 +1,11 @@
+from pathlib import Path
+import sys
+
+DATA_ENGINE_ROOT = Path(__file__).resolve().parents[2]
+
+sys.path.insert(0, str(DATA_ENGINE_ROOT))
+
+from ingestion.forwarder import TelemetryForwarder
 
 import json
 import time
@@ -18,6 +26,7 @@ class RoboTraceSubscriber(Node):
 
     def __init__(self):
         super().__init__("robotrace_collector")
+        self.forwarder = TelemetryForwarder()
 
         self.streams = [
             "heartbeat",
@@ -117,6 +126,7 @@ class RoboTraceSubscriber(Node):
                 separators=(",", ":"),
             ) + "\n"
         )
+        self.forwarder.submit(data)
 
     def report(self):
         now = time.monotonic_ns()
@@ -149,6 +159,7 @@ class RoboTraceSubscriber(Node):
     def close(self):
         self.output.flush()
         self.output.close()
+        self.forwarder.close()
 
 
 def main():

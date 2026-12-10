@@ -1,0 +1,124 @@
+
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #e2e8f0;
+  background: #0b1120;
+  font-synthesis: none;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  display: block;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  text-align: left;
+}
+
+.dashboard {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+header,
+.device-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+header {
+  margin-bottom: 24px;
+}
+
+h1, h2, h3 {
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+p {
+  color: #94a3b8;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.panel {
+  background: #111b2e;
+  border: 1px solid #263244;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.metric {
+  padding: 16px;
+  background: #0b1120;
+  border: 1px solid #263244;
+  border-radius: 8px;
+}
+
+.metric span {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.metric strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.online {
+  color: #22c55e;
+}
+
+.offline {
+  color: #ef4444;
+}
+
+.boot-id {
+  margin-top: 16px;
+  font-family: monospace;
+  overflow-wrap: anywhere;
+}
+
+.uplot {
+  color: #94a3b8;
+}
+
+@media (max-width: 700px) {
+  .dashboard {
+    padding: 12px;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric strong {
+    font-size: 18px;
+  }
+}
