@@ -4,9 +4,11 @@ import cors from "@fastify/cors";
 import websocket from "@fastify/websocket";
 import { z } from "zod";
 
-import { TelemetryStore } from "./telemetry-store.js";
 import { runAgent } from "./agent/agent.js";
-
+import {
+  TelemetryStore,
+  type Telemetry,
+} from "./telemetry-store.js";
 // ============================================================
 // Application
 // ============================================================
@@ -17,6 +19,9 @@ const app = Fastify({
 });
 
 const store = new TelemetryStore();
+
+let pending: Telemetry[] = [];
+const MAX_PENDING = 5000;
 
 await app.register(cors, {
   origin: [
@@ -122,6 +127,11 @@ app.post("/api/telemetry", async (request, reply) => {
 
   for (const sample of parsed.data.samples) {
     store.ingest(sample);
+    pending.push(sample);
+  }
+
+  if (pending.length > MAX_PENDING) {
+    pending = pending.slice(-MAX_PENDING);
   }
 
   return {
@@ -232,25 +242,28 @@ app.get(
 // ============================================================
 
 const timer = setInterval(() => {
-  const snapshot = JSON.stringify(
-    createSnapshot()
-  );
+  const samples = pending;
+  pending = [];
+
+  const frame = JSON.stringify({
+    type: "telemetry",
+    serverTimeMs: Date.now(),
+    devices: store.getDevices(),
+    samples,
+  });
 
   for (const client of app.websocketServer.clients) {
-    // WebSocket.OPEN === 1
     if (client.readyState !== 1) {
       continue;
     }
 
-    // Avoid building an unlimited queue for slow clients.
     if (client.bufferedAmount > 1024 * 1024) {
       continue;
     }
 
-    client.send(snapshot);
+    client.send(frame);
   }
 }, BROADCAST_INTERVAL_MS);
-
 // ============================================================
 // AI Diagnostic API
 // ============================================================
