@@ -183,3 +183,8 @@ dist/
 
 # Generated session data
 data/*-session.jsonl
+# PlatformIO
+.pio/
+
+# Local firmware credentials
+firmware/esp32-dut/include/config.h
