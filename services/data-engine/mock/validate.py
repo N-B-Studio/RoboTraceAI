@@ -1,4 +1,5 @@
 
+import sys 
 import json
 from collections import defaultdict
 
@@ -6,7 +7,13 @@ import numpy as np
 
 streams = defaultdict(list)
 
-with open("data/mock-session.jsonl") as f:
+path = (
+    sys.argv[1]
+    if len(sys.argv) > 1
+    else "data/mock-session.jsonl"
+)
+
+with open(path) as f:
     for line in f:
         message = json.loads(line)
         streams[message["stream"]].append(message)
