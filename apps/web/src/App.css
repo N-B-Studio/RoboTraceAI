@@ -122,3 +122,79 @@ p {
     font-size: 18px;
   }
 }
+.ai-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.ai-engineer button {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.ai-engineer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ai-history {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.ai-question {
+  background: #1e293b;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 16px 0 10px;
+}
+
+.ai-answer {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.tool-trace {
+  background: #0b1120;
+  border: 1px solid #263244;
+  border-radius: 6px;
+  margin: 8px 0;
+  padding: 10px;
+  font-size: 13px;
+}
+
+.tool-trace summary {
+  cursor: pointer;
+  color: #38bdf8;
+}
+
+.tool-trace pre {
+  max-height: 300px;
+  overflow: auto;
+  font-size: 11px;
+}
+
+.ai-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ai-input input {
+  flex: 1;
+  min-width: 0;
+  background: #0b1120;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #e2e8f0;
+  padding: 12px;
+  font-size: 14px;
+}
